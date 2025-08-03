@@ -1,0 +1,275 @@
+/* Glassmorphism Effects */
+.glass {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.glass-btn {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+}
+
+/* Typing Animation */
+.typing-cursor::after {
+    content: '|';
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+}
+
+/* Scroll Animations */
+.scroll-animate {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease-out;
+}
+
+.scroll-animate.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Skill Bars */
+.skill-bar {
+    margin-bottom: 1rem;
+}
+
+.skill-bar::before {
+    content: attr(data-skill);
+    display: block;
+    color: #e5e7eb;
+    font-size: 0.875rem;
+    margin-bottom: 0.5rem;
+}
+
+.skill-bar::after {
+    content: '';
+    display: block;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+}
+
+.skill-bar[data-level="85"]::after {
+    background: linear-gradient(90deg, #3b82f6 85%, rgba(255, 255, 255, 0.1) 85%);
+}
+
+.skill-bar[data-level="80"]::after {
+    background: linear-gradient(90deg, #8b5cf6 80%, rgba(255, 255, 255, 0.1) 80%);
+}
+
+.skill-bar[data-level="75"]::after {
+    background: linear-gradient(90deg, #10b981 75%, rgba(255, 255, 255, 0.1) 75%);
+}
+
+.skill-bar[data-level="70"]::after {
+    background: linear-gradient(90deg, #f59e0b 70%, rgba(255, 255, 255, 0.1) 70%);
+}
+
+.skill-bar[data-level="35"]::after {
+    background: linear-gradient(90deg, #ef4444 35%, rgba(255, 255, 255, 0.1) 35%);
+}
+
+/* Loading Spinner */
+.loading-spinner {
+    width: 50px;
+    height: 50px;
+    border: 3px solid rgba(59, 130, 246, 0.3);
+    border-top: 3px solid #3b82f6;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Repository Cards */
+.repo-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+    transform: translateY(20px);
+    opacity: 0;
+}
+
+.repo-card.animate {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.repo-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(59, 130, 246, 0.5);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* Particle Canvas */
+#particles {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+}
+
+/* Light Mode Styles */
+.light-mode {
+    background-color: #f8fafc !important;
+}
+
+.light-mode #particles {
+    background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 50%, #cbd5e1 100%) !important;
+}
+
+.light-mode .glass {
+    background: rgba(255, 255, 255, 0.7) !important;
+    border: 1px solid rgba(0, 0, 0, 0.1) !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1) !important;
+}
+
+.light-mode .glass-btn {
+    background: rgba(255, 255, 255, 0.8) !important;
+    color: #1f2937 !important;
+    border: 1px solid rgba(0, 0, 0, 0.1) !important;
+}
+
+.light-mode .glass-card {
+    background: rgba(255, 255, 255, 0.6) !important;
+    border: 1px solid rgba(0, 0, 0, 0.1) !important;
+}
+
+.light-mode .repo-card {
+    background: rgba(255, 255, 255, 0.8) !important;
+    border: 1px solid rgba(0, 0, 0, 0.1) !important;
+}
+
+.light-mode .text-white {
+    color: #1f2937 !important;
+}
+
+.light-mode .text-gray-300 {
+    color: #6b7280 !important;
+}
+
+.light-mode .text-gray-400 {
+    color: #9ca3af !important;
+}
+
+.light-mode .bg-white\/10 {
+    background: rgba(0, 0, 0, 0.05) !important;
+}
+
+.light-mode .border-white\/20 {
+    border-color: rgba(0, 0, 0, 0.1) !important;
+}
+
+.light-mode .placeholder-gray-400::placeholder {
+    color: #9ca3af !important;
+}
+
+/* Smooth Scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Timeline Styles */
+.timeline-container {
+    position: relative;
+}
+
+.timeline-item {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.6s ease-out;
+}
+
+.timeline-item.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.timeline-dot {
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+}
+
+.timeline-bar {
+    width: 0;
+    transition: width 1.5s ease-out;
+}
+
+.timeline-bar.animate {
+    width: var(--target-width);
+}
+
+.timeline-bar[data-width="40"] {
+    --target-width: 40%;
+}
+
+.timeline-bar[data-width="65"] {
+    --target-width: 65%;
+}
+
+.timeline-bar[data-width="80"] {
+    --target-width: 80%;
+}
+
+.timeline-bar[data-width="35"] {
+    --target-width: 35%;
+}
+
+/* GitHub Stats Styles */
+.github-stat-card {
+    transition: transform 0.3s ease;
+}
+
+.github-stat-card:hover {
+    transform: scale(1.02);
+}
+
+.github-activity-graph {
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.github-activity-graph img {
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.github-activity-graph:hover img {
+    transform: scale(1.01);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(59, 130, 246, 0.5);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(59, 130, 246, 0.7);
+}

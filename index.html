@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anamol Shrestha - Portfolio</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%234F46E5'/%3E%3Ctext x='50' y='68' font-family='Arial,sans-serif' font-size='40' font-weight='bold' text-anchor='middle' fill='white'%3EAS%3C/text%3E%3C/svg%3E">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-900 transition-colors duration-300">
+    <!-- Particle Background -->
+    <canvas id="particles" class="fixed inset-0 pointer-events-none z-0"></canvas>
+    
+    <!-- Theme Toggle -->
+    <button id="themeToggle" class="fixed top-6 right-6 z-50 w-12 h-12 glass rounded-full flex items-center justify-center transition-all duration-300 hover:scale-110">
+        <svg id="sunIcon" class="w-6 h-6 text-yellow-400 hidden" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"></path>
+        </svg>
+        <svg id="moonIcon" class="w-6 h-6 text-gray-300" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+        </svg>
+    </button>
+
+    <!-- Hero Section -->
+    <section class="relative w-full min-h-screen flex items-center justify-center overflow-hidden px-4 py-8">
+        <div class="absolute inset-0 bg-gradient-to-br from-blue-900/50 via-purple-900/50 to-indigo-900/50"></div>
+        
+        <div class="relative z-10 text-center text-white w-full max-w-4xl mx-auto">
+            <div class="glass p-6 md:p-8 rounded-2xl md:rounded-3xl">
+                <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold mb-4 md:mb-6 bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent leading-tight">
+                    Anamol Shrestha
+                </h1>
+                <p class="text-base md:text-xl mb-6 md:mb-8 text-gray-300 px-2">
+                    MERN Stack Developer | AI Enthusiast | Music Creator
+                </p>
+                <div class="text-xl md:text-3xl font-semibold mb-6 md:mb-8 h-8 md:h-12 flex items-center justify-center">
+                    <span id="typing-text" class="typing-cursor text-blue-400"></span>
+                </div>
+                <div class="flex gap-2 justify-center flex-wrap px-2">
+                    <button onclick="scrollToSection('about')" class="glass-btn px-3 md:px-4 py-2 rounded-lg md:rounded-xl transition-all duration-300 hover:scale-105 text-xs md:text-sm">
+                        About
+                    </button>
+                    <button onclick="scrollToSection('skills')" class="glass-btn px-3 md:px-4 py-2 rounded-lg md:rounded-xl transition-all duration-300 hover:scale-105 text-xs md:text-sm">
+                        Skills
+                    </button>
+                    <button onclick="scrollToSection('journey')" class="glass-btn px-3 md:px-4 py-2 rounded-lg md:rounded-xl transition-all duration-300 hover:scale-105 text-xs md:text-sm">
+                        Journey
+                    </button>
+                    <button onclick="scrollToSection('projects')" class="glass-btn px-3 md:px-4 py-2 rounded-lg md:rounded-xl transition-all duration-300 hover:scale-105 text-xs md:text-sm">
+                        Projects
+                    </button>
+                    <button onclick="scrollToSection('github')" class="bg-gradient-to-r from-blue-600 to-purple-600 px-3 md:px-4 py-2 rounded-lg md:rounded-xl transition-all duration-300 hover:scale-105 shadow-lg text-xs md:text-sm">
+                        GitHub
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-12 md:py-20 bg-gray-800/50 backdrop-blur-sm">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-white mb-12 md:mb-16 scroll-animate">About Me</h2>
+            
+            <div class="grid lg:grid-cols-2 gap-8 md:gap-12 items-center">
+                <div class="text-center scroll-animate order-1 lg:order-none">
+                    <img src="myPhoto.jpg" alt="Anamol Shrestha" class="w-60 h-60 md:w-80 md:h-80 object-cover rounded-full shadow-2xl border-2 border-gray-600 hover:border-blue-400 transition-all duration-300 mx-auto">
+                </div>
+                
+                <div class="scroll-animate order-2 lg:order-none">
+                    <div class="glass p-6 md:p-8 rounded-2xl">
+                        <p class="text-base md:text-lg text-gray-300 mb-6 md:mb-8 leading-relaxed">
+                            Hey! I'm Anamol, a passionate developer on a journey to master the MERN stack and AI/ML. 
+                            I believe in learning by doing and love creating projects that solve real problems. 
+                            When I'm not coding, you'll find me exploring new music or playing football.
+                        </p>
+                        
+                        <div class="grid grid-cols-2 gap-3 md:gap-4">
+                            <div class="glass-card p-3 md:p-4 text-center hover:scale-105 transition-transform">
+                                <div class="text-2xl md:text-3xl mb-1 md:mb-2">💻</div>
+                                <div class="text-white font-medium text-sm md:text-base">Coding</div>
+                            </div>
+                            <div class="glass-card p-3 md:p-4 text-center hover:scale-105 transition-transform">
+                                <div class="text-2xl md:text-3xl mb-1 md:mb-2">🎵</div>
+                                <div class="text-white font-medium text-sm md:text-base">Music</div>
+                            </div>
+                            <div class="glass-card p-3 md:p-4 text-center hover:scale-105 transition-transform">
+                                <div class="text-2xl md:text-3xl mb-1 md:mb-2">🤖</div>
+                                <div class="text-white font-medium text-sm md:text-base">AI/ML</div>
+                            </div>
+                            <div class="glass-card p-3 md:p-4 text-center hover:scale-105 transition-transform">
+                                <div class="text-2xl md:text-3xl mb-1 md:mb-2">⚽</div>
+                                <div class="text-white font-medium text-sm md:text-base">Football</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-12 md:py-20 bg-gray-900/50 backdrop-blur-sm">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-white mb-12 md:mb-16 scroll-animate">Skills & Technologies</h2>
+            
+            <div class="grid lg:grid-cols-2 gap-8 md:gap-12">
+                <div class="scroll-animate">
+                    <div class="glass p-6 md:p-8 rounded-2xl">
+                        <h3 class="text-xl md:text-2xl font-semibold text-white mb-4 md:mb-6">Technical Skills</h3>
+                        <div class="space-y-3 md:space-y-4">
+                            <div class="skill-bar" data-skill="JavaScript" data-level="85"></div>
+                            <div class="skill-bar" data-skill="ReactJS" data-level="80"></div>
+                            <div class="skill-bar" data-skill="Node.js" data-level="75"></div>
+                            <div class="skill-bar" data-skill="ExpressJS" data-level="75"></div>
+                            <div class="skill-bar" data-skill="MongoDB" data-level="70"></div>
+                            <div class="skill-bar" data-skill="Python" data-level="35"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="scroll-animate">
+                    <div class="glass p-6 md:p-8 rounded-2xl">
+                        <h3 class="text-xl md:text-2xl font-semibold text-white mb-4 md:mb-6">Tools & Frameworks</h3>
+                        <div class="grid grid-cols-2 gap-3 md:gap-4">
+                            <div class="glass-card p-3 md:p-4 text-center hover:scale-105 transition-transform">
+                                <div class="text-xl md:text-2xl mb-1 md:mb-2">🔧</div>
+                                <div class="text-white text-xs md:text-sm">Git & GitHub</div>
+                            </div>
+                            <div class="glass-card p-3 md:p-4 text-center hover:scale-105 transition-transform">
+                                <div class="text-xl md:text-2xl mb-1 md:mb-2">📦</div>
+                                <div class="text-white text-xs md:text-sm">npm & Yarn</div>
+                            </div>
+                            <div class="glass-card p-3 md:p-4 text-center hover:scale-105 transition-transform">
+                                <div class="text-xl md:text-2xl mb-1 md:mb-2">🌐</div>
+                                <div class="text-white text-xs md:text-sm">REST APIs</div>
+                            </div>
+                            <div class="glass-card p-3 md:p-4 text-center hover:scale-105 transition-transform">
+                                <div class="text-xl md:text-2xl mb-1 md:mb-2">📱</div>
+                                <div class="text-white text-xs md:text-sm">Responsive Design</div>
+                            </div>
+                            <div class="glass-card p-3 md:p-4 text-center hover:scale-105 transition-transform">
+                                <div class="text-xl md:text-2xl mb-1 md:mb-2">🎨</div>
+                                <div class="text-white text-xs md:text-sm">Tailwind CSS</div>
+                            </div>
+                            <div class="glass-card p-3 md:p-4 text-center hover:scale-105 transition-transform">
+                                <div class="text-xl md:text-2xl mb-1 md:mb-2">⚙️</div>
+                                <div class="text-white text-xs md:text-sm">VS Code</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Journey Section -->
+    <section id="journey" class="py-12 md:py-20 bg-gray-800/50 backdrop-blur-sm">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-white mb-12 md:mb-16 scroll-animate">Tech Journey</h2>
+            
+            <!-- Mobile: Vertical Timeline -->
+            <div class="md:hidden space-y-8">
+                <div class="timeline-item scroll-animate">
+                    <div class="glass p-4 rounded-xl relative ml-8">
+                        <div class="absolute -left-12 top-4 w-6 h-6 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full flex items-center justify-center">
+                            <div class="w-2 h-2 bg-white rounded-full"></div>
+                        </div>
+                        <div class="absolute -left-9 top-10 w-0.5 h-full bg-gradient-to-b from-blue-500 to-purple-500"></div>
+                        <h3 class="text-xl font-bold text-white mb-1">2022 - The Beginning</h3>
+                        <div class="flex flex-wrap gap-1 mb-3">
+                            <span class="px-2 py-1 bg-yellow-500/20 text-yellow-400 rounded text-xs">HTML</span>
+                            <span class="px-2 py-1 bg-blue-500/20 text-blue-400 rounded text-xs">CSS</span>
+                            <span class="px-2 py-1 bg-green-500/20 text-green-400 rounded text-xs">JavaScript</span>
+                        </div>
+                        <div class="mb-3">
+                            <div class="w-full bg-gray-700 rounded-full h-1.5">
+                                <div class="bg-gradient-to-r from-yellow-500 to-green-500 h-1.5 rounded-full timeline-bar" data-width="40"></div>
+                            </div>
+                            <div class="text-xs text-gray-400 mt-1">40% - Foundation</div>
+                        </div>
+
+                    </div>
+                </div>
+                
+                <div class="timeline-item scroll-animate">
+                    <div class="glass p-4 rounded-xl relative ml-8">
+                        <div class="absolute -left-12 top-4 w-6 h-6 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center">
+                            <div class="w-2 h-2 bg-white rounded-full"></div>
+                        </div>
+                        <div class="absolute -left-9 top-10 w-0.5 h-full bg-gradient-to-b from-purple-500 to-pink-500"></div>
+                        <h3 class="text-xl font-bold text-white mb-1">2023 - Frontend Focus</h3>
+                        <div class="flex flex-wrap gap-1 mb-3">
+                            <span class="px-2 py-1 bg-cyan-500/20 text-cyan-400 rounded text-xs">React</span>
+                            <span class="px-2 py-1 bg-blue-500/20 text-blue-400 rounded text-xs">Tailwind</span>
+                            <span class="px-2 py-1 bg-orange-500/20 text-orange-400 rounded text-xs">Git</span>
+                        </div>
+                        <div class="mb-3">
+                            <div class="w-full bg-gray-700 rounded-full h-1.5">
+                                <div class="bg-gradient-to-r from-cyan-500 to-blue-500 h-1.5 rounded-full timeline-bar" data-width="65"></div>
+                            </div>
+                            <div class="text-xs text-gray-400 mt-1">65% - Intermediate</div>
+                        </div>
+
+                    </div>
+                </div>
+                
+                <div class="timeline-item scroll-animate">
+                    <div class="glass p-4 rounded-xl relative ml-8">
+                        <div class="absolute -left-12 top-4 w-6 h-6 bg-gradient-to-r from-green-500 to-teal-500 rounded-full flex items-center justify-center">
+                            <div class="w-2 h-2 bg-white rounded-full"></div>
+                        </div>
+                        <div class="absolute -left-9 top-10 w-0.5 h-full bg-gradient-to-b from-green-500 to-teal-500"></div>
+                        <h3 class="text-xl font-bold text-white mb-1">2024 - Full Stack</h3>
+                        <div class="flex flex-wrap gap-1 mb-3">
+                            <span class="px-2 py-1 bg-green-500/20 text-green-400 rounded text-xs">Node.js</span>
+                            <span class="px-2 py-1 bg-gray-500/20 text-gray-400 rounded text-xs">Express</span>
+                            <span class="px-2 py-1 bg-green-600/20 text-green-300 rounded text-xs">MongoDB</span>
+                        </div>
+                        <div class="mb-3">
+                            <div class="w-full bg-gray-700 rounded-full h-1.5">
+                                <div class="bg-gradient-to-r from-green-500 to-teal-500 h-1.5 rounded-full timeline-bar" data-width="80"></div>
+                            </div>
+                            <div class="text-xs text-gray-400 mt-1">80% - Advanced</div>
+                        </div>
+
+                    </div>
+                </div>
+                
+                <div class="timeline-item scroll-animate">
+                    <div class="glass p-4 rounded-xl relative ml-8">
+                        <div class="absolute -left-12 top-4 w-6 h-6 bg-gradient-to-r from-purple-500 to-indigo-500 rounded-full flex items-center justify-center">
+                            <div class="w-2 h-2 bg-white rounded-full animate-pulse"></div>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-1">2025 - AI & Beyond</h3>
+                        <div class="flex flex-wrap gap-1 mb-3">
+                            <span class="px-2 py-1 bg-yellow-500/20 text-yellow-400 rounded text-xs">Python</span>
+                            <span class="px-2 py-1 bg-purple-500/20 text-purple-400 rounded text-xs">AI/ML</span>
+                            <span class="px-2 py-1 bg-blue-500/20 text-blue-400 rounded text-xs">TypeScript</span>
+                        </div>
+                        <div class="mb-3">
+                            <div class="w-full bg-gray-700 rounded-full h-1.5">
+                                <div class="bg-gradient-to-r from-purple-500 to-indigo-500 h-1.5 rounded-full timeline-bar" data-width="35"></div>
+                            </div>
+                            <div class="text-xs text-gray-400 mt-1">35% - In Progress</div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Desktop: Horizontal Timeline -->
+            <div class="hidden md:block">
+                <div class="timeline-container overflow-x-auto pb-8">
+                    <div class="timeline flex space-x-6 lg:space-x-8 min-w-max px-4">
+                        <div class="timeline-item flex-shrink-0 w-72 lg:w-80 scroll-animate">
+                            <div class="glass p-5 lg:p-6 rounded-2xl relative">
+                                <div class="timeline-dot absolute -top-4 left-1/2 transform -translate-x-1/2 w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full flex items-center justify-center">
+                                    <div class="w-3 h-3 bg-white rounded-full"></div>
+                                </div>
+                                <div class="text-center mb-4">
+                                    <h3 class="text-xl lg:text-2xl font-bold text-white mb-2">2022</h3>
+                                    <p class="text-blue-400 font-semibold text-sm lg:text-base">The Beginning</p>
+                                </div>
+                                <div class="mb-4">
+                                    <h4 class="text-base lg:text-lg font-semibold text-white mb-2">Skills Learned</h4>
+                                    <div class="flex flex-wrap gap-2 mb-4">
+                                        <span class="px-2 lg:px-3 py-1 bg-yellow-500/20 text-yellow-400 rounded-full text-xs lg:text-sm">HTML</span>
+                                        <span class="px-2 lg:px-3 py-1 bg-blue-500/20 text-blue-400 rounded-full text-xs lg:text-sm">CSS</span>
+                                        <span class="px-2 lg:px-3 py-1 bg-green-500/20 text-green-400 rounded-full text-xs lg:text-sm">JavaScript</span>
+                                    </div>
+                                    <div class="timeline-progress mb-4">
+                                        <div class="text-sm text-gray-300 mb-1">Learning Progress</div>
+                                        <div class="w-full bg-gray-700 rounded-full h-2">
+                                            <div class="bg-gradient-to-r from-yellow-500 to-green-500 h-2 rounded-full timeline-bar" data-width="40"></div>
+                                        </div>
+                                        <div class="text-xs text-gray-400 mt-1">40% - Foundation</div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-item flex-shrink-0 w-72 lg:w-80 scroll-animate">
+                            <div class="glass p-5 lg:p-6 rounded-2xl relative">
+                                <div class="timeline-dot absolute -top-4 left-1/2 transform -translate-x-1/2 w-8 h-8 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center">
+                                    <div class="w-3 h-3 bg-white rounded-full"></div>
+                                </div>
+                                <div class="text-center mb-4">
+                                    <h3 class="text-xl lg:text-2xl font-bold text-white mb-2">2023</h3>
+                                    <p class="text-purple-400 font-semibold text-sm lg:text-base">Frontend Focus</p>
+                                </div>
+                                <div class="mb-4">
+                                    <h4 class="text-base lg:text-lg font-semibold text-white mb-2">Skills Learned</h4>
+                                    <div class="flex flex-wrap gap-2 mb-4">
+                                        <span class="px-2 lg:px-3 py-1 bg-cyan-500/20 text-cyan-400 rounded-full text-xs lg:text-sm">React</span>
+                                        <span class="px-2 lg:px-3 py-1 bg-blue-500/20 text-blue-400 rounded-full text-xs lg:text-sm">Tailwind</span>
+                                        <span class="px-2 lg:px-3 py-1 bg-orange-500/20 text-orange-400 rounded-full text-xs lg:text-sm">Git</span>
+                                    </div>
+                                    <div class="timeline-progress mb-4">
+                                        <div class="text-sm text-gray-300 mb-1">Learning Progress</div>
+                                        <div class="w-full bg-gray-700 rounded-full h-2">
+                                            <div class="bg-gradient-to-r from-cyan-500 to-blue-500 h-2 rounded-full timeline-bar" data-width="65"></div>
+                                        </div>
+                                        <div class="text-xs text-gray-400 mt-1">65% - Intermediate</div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-item flex-shrink-0 w-72 lg:w-80 scroll-animate">
+                            <div class="glass p-5 lg:p-6 rounded-2xl relative">
+                                <div class="timeline-dot absolute -top-4 left-1/2 transform -translate-x-1/2 w-8 h-8 bg-gradient-to-r from-green-500 to-teal-500 rounded-full flex items-center justify-center">
+                                    <div class="w-3 h-3 bg-white rounded-full"></div>
+                                </div>
+                                <div class="text-center mb-4">
+                                    <h3 class="text-xl lg:text-2xl font-bold text-white mb-2">2024</h3>
+                                    <p class="text-green-400 font-semibold text-sm lg:text-base">Full Stack</p>
+                                </div>
+                                <div class="mb-4">
+                                    <h4 class="text-base lg:text-lg font-semibold text-white mb-2">Skills Learned</h4>
+                                    <div class="flex flex-wrap gap-2 mb-4">
+                                        <span class="px-2 lg:px-3 py-1 bg-green-500/20 text-green-400 rounded-full text-xs lg:text-sm">Node.js</span>
+                                        <span class="px-2 lg:px-3 py-1 bg-gray-500/20 text-gray-400 rounded-full text-xs lg:text-sm">Express</span>
+                                        <span class="px-2 lg:px-3 py-1 bg-green-600/20 text-green-300 rounded-full text-xs lg:text-sm">MongoDB</span>
+                                    </div>
+                                    <div class="timeline-progress mb-4">
+                                        <div class="text-sm text-gray-300 mb-1">Learning Progress</div>
+                                        <div class="w-full bg-gray-700 rounded-full h-2">
+                                            <div class="bg-gradient-to-r from-green-500 to-teal-500 h-2 rounded-full timeline-bar" data-width="80"></div>
+                                        </div>
+                                        <div class="text-xs text-gray-400 mt-1">80% - Advanced</div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-item flex-shrink-0 w-72 lg:w-80 scroll-animate">
+                            <div class="glass p-5 lg:p-6 rounded-2xl relative">
+                                <div class="timeline-dot absolute -top-4 left-1/2 transform -translate-x-1/2 w-8 h-8 bg-gradient-to-r from-purple-500 to-indigo-500 rounded-full flex items-center justify-center">
+                                    <div class="w-3 h-3 bg-white rounded-full animate-pulse"></div>
+                                </div>
+                                <div class="text-center mb-4">
+                                    <h3 class="text-xl lg:text-2xl font-bold text-white mb-2">2025</h3>
+                                    <p class="text-purple-400 font-semibold text-sm lg:text-base">AI & Beyond</p>
+                                </div>
+                                <div class="mb-4">
+                                    <h4 class="text-base lg:text-lg font-semibold text-white mb-2">Currently Learning</h4>
+                                    <div class="flex flex-wrap gap-2 mb-4">
+                                        <span class="px-2 lg:px-3 py-1 bg-yellow-500/20 text-yellow-400 rounded-full text-xs lg:text-sm">Python</span>
+                                        <span class="px-2 lg:px-3 py-1 bg-purple-500/20 text-purple-400 rounded-full text-xs lg:text-sm">AI/ML</span>
+                                        <span class="px-2 lg:px-3 py-1 bg-blue-500/20 text-blue-400 rounded-full text-xs lg:text-sm">TypeScript</span>
+                                    </div>
+                                    <div class="timeline-progress mb-4">
+                                        <div class="text-sm text-gray-300 mb-1">Learning Progress</div>
+                                        <div class="w-full bg-gray-700 rounded-full h-2">
+                                            <div class="bg-gradient-to-r from-purple-500 to-indigo-500 h-2 rounded-full timeline-bar" data-width="35"></div>
+                                        </div>
+                                        <div class="text-xs text-gray-400 mt-1">35% - In Progress</div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-12 md:py-20 bg-gray-900/50 backdrop-blur-sm">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center mb-12 md:mb-16 scroll-animate">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-2 md:mb-4">Featured Projects</h2>
+                <p class="text-lg md:text-xl text-gray-300">My latest work from GitHub</p>
+            </div>
+            
+            <div id="repoContainer" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+                <!-- Loading Animation -->
+                <div class="loading-container col-span-full flex justify-center py-8 md:py-12">
+                    <div class="loading-spinner"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GitHub Activity Section -->
+    <section id="github" class="py-12 md:py-20 bg-gray-800/50 backdrop-blur-sm">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-white mb-12 md:mb-16 scroll-animate">My GitHub Activity</h2>
+            
+            <div class="grid lg:grid-cols-2 gap-6 md:gap-8">
+                <!-- GitHub Stats -->
+                <div class="scroll-animate">
+                    <div class="glass p-4 md:p-6 rounded-2xl">
+                        <h3 class="text-xl md:text-2xl font-semibold text-white mb-4 md:mb-6 text-center">GitHub Stats</h3>
+                        <div class="space-y-4 md:space-y-6">
+                            <div class="github-stat-card">
+                                <img src="https://github-readme-stats.vercel.app/api?username=anamolshrestha-41&show_icons=true&theme=dark&bg_color=00000000&text_color=ffffff&icon_color=3b82f6&title_color=8b5cf6&hide_border=true&cache_seconds=1800" 
+                                     alt="GitHub Stats" 
+                                     class="w-full rounded-lg"
+                                     onerror="this.style.display='none'">
+                            </div>
+                            <div class="github-stat-card">
+                                <img src="https://streak-stats.demolab.com/?user=anamolshrestha-41&theme=dark&background=00000000&stroke=374151&ring=3b82f6&fire=8b5cf6&currStreakNum=ffffff&sideNums=ffffff&currStreakLabel=8b5cf6&sideLabels=9ca3af&dates=9ca3af&hide_border=true" 
+                                     alt="GitHub Streak" 
+                                     class="w-full rounded-lg"
+                                     onerror="this.style.display='none'">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Language Stats & Activity -->
+                <div class="scroll-animate">
+                    <div class="glass p-4 md:p-6 rounded-2xl">
+                        <h3 class="text-xl md:text-2xl font-semibold text-white mb-4 md:mb-6 text-center">Languages & Activity</h3>
+                        <div class="space-y-4 md:space-y-6">
+                            <div class="github-stat-card">
+                                <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=anamolshrestha-41&layout=compact&theme=dark&bg_color=00000000&text_color=ffffff&title_color=8b5cf6&hide_border=true&cache_seconds=1800" 
+                                     alt="Top Languages" 
+                                     class="w-full rounded-lg"
+                                     onerror="this.style.display='none'">
+                            </div>
+                            <div class="github-stat-card">
+                                <img src="https://github-profile-trophy.vercel.app/?username=anamolshrestha-41&theme=darkhub&no-frame=true&no-bg=true&margin-w=4&column=2" 
+                                     alt="GitHub Trophies" 
+                                     class="w-full rounded-lg"
+                                     onerror="this.style.display='none'">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Contribution Graph -->
+            <div class="mt-8 md:mt-12 scroll-animate">
+                <div class="glass p-4 md:p-6 rounded-2xl">
+                    <h3 class="text-xl md:text-2xl font-semibold text-white mb-4 md:mb-6 text-center">Contribution Activity</h3>
+                    <div class="github-activity-graph overflow-x-auto">
+                        <img src="https://github-readme-activity-graph.vercel.app/graph?username=anamolshrestha-41&theme=react-dark&bg_color=00000000&color=ffffff&line=3b82f6&point=8b5cf6&area=true&hide_border=true" 
+                             alt="Contribution Graph" 
+                             class="w-full min-w-[600px] md:min-w-[800px] rounded-lg"
+                             onerror="this.style.display='none';">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-12 md:py-20 bg-gray-800/50 backdrop-blur-sm">
+        <div class="max-w-4xl mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-white mb-12 md:mb-16 scroll-animate">Get In Touch</h2>
+            
+            <div class="grid md:grid-cols-2 gap-8 md:gap-12">
+                <div class="scroll-animate">
+                    <div class="glass p-6 md:p-8 rounded-2xl">
+                        <h3 class="text-xl md:text-2xl font-bold text-white mb-4 md:mb-6">Let's Connect!</h3>
+                        <p class="text-gray-300 mb-6 md:mb-8 text-sm md:text-base">I'm always open to discussing new opportunities, collaborations, or just having a chat about technology and music!</p>
+                        
+                        <div class="space-y-3 md:space-y-4">
+                            <a href="mailto:anamolshrestha41@gmail.com" class="flex items-center text-gray-300 hover:text-blue-400 transition-colors">
+                                <svg class="w-5 h-5 md:w-6 md:h-6 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"></path>
+                                    <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"></path>
+                                </svg>
+                                <span class="text-sm md:text-base">anamolshrestha18@gmail.com</span>
+                            </a>
+                            <a href="https://github.com/anamolshrestha-41" target="_blank" class="flex items-center text-gray-300 hover:text-blue-400 transition-colors">
+                                <svg class="w-5 h-5 md:w-6 md:h-6 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 0C4.477 0 0 4.484 0 10.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0110 4.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.203 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.942.359.31.678.921.678 1.856 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0020 10.017C20 4.484 15.522 0 10 0z" clip-rule="evenodd"></path>
+                                </svg>
+                                <span class="text-sm md:text-base">GitHub Profile</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="scroll-animate">
+                    <form class="glass p-6 md:p-8 rounded-2xl space-y-4 md:space-y-6">
+                        <div>
+                            <input type="text" placeholder="Your Name" class="w-full bg-white/10 border border-white/20 rounded-lg px-3 md:px-4 py-2 md:py-3 text-white placeholder-gray-400 focus:outline-none focus:border-blue-400 transition-colors text-sm md:text-base">
+                        </div>
+                        <div>
+                            <input type="email" placeholder="Your Email" class="w-full bg-white/10 border border-white/20 rounded-lg px-3 md:px-4 py-2 md:py-3 text-white placeholder-gray-400 focus:outline-none focus:border-blue-400 transition-colors text-sm md:text-base">
+                        </div>
+                        <div>
+                            <textarea rows="4" placeholder="Your Message" class="w-full bg-white/10 border border-white/20 rounded-lg px-3 md:px-4 py-2 md:py-3 text-white placeholder-gray-400 focus:outline-none focus:border-blue-400 transition-colors resize-none text-sm md:text-base"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white py-2 md:py-3 rounded-lg font-semibold hover:scale-105 transition-transform text-sm md:text-base">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 bg-gray-900/80 backdrop-blur-sm border-t border-white/10">
+        <div class="max-w-6xl mx-auto px-4 text-center">
+            <p class="text-gray-400">© 2024 Anamol Shrestha. Built with passion and lots of coffee ☕</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
